@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow-lg border-0 rounded-4">
+
+            <div class="card-body p-5">
+
+                <h2 class="text-center mb-4">
+                    📝 Create Account
+                </h2>
+
+                <form method="POST">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Username</label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Email</label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <!-- Password -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Password
+                        </label>
+
+                        <div class="input-group">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-control"
+                                onkeyup="checkPasswordStrength()"
+                                required>
+
+                            <button
+                                class="btn btn-outline-secondary"
+                                type="button"
+                                onclick="togglePassword('password')">
+
+                                👁
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Confirm Password -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Confirm Password
+                        </label>
+
+                        <div class="input-group">
+
+                            <input
+                                type="password"
+                                id="confirm_password"
+                                name="confirm_password"
+                                class="form-control"
+                                required>
+
+                            <button
+                                class="btn btn-outline-secondary"
+                                type="button"
+                                onclick="togglePassword('confirm_password')">
+
+                                👁
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Password Strength -->
+
+                    <div class="mb-3">
+
+                        <label>Password Strength</label>
+
+                        <div class="progress">
+
+                            <div
+                                id="strengthBar"
+                                class="progress-bar"
+                                style="width:0%">
+                            </div>
+
+                        </div>
+
+                        <small id="strengthText"></small>
+
+                    </div>
+
+                    <!-- Rules -->
+
+                    <div class="alert alert-light">
+
+                        <strong>Password Requirements</strong>
+
+                        <ul class="mb-0">
+
+                            <li id="length">❌ Minimum 8 characters</li>
+
+                            <li id="upper">❌ One uppercase letter</li>
+
+                            <li id="lower">❌ One lowercase letter</li>
+
+                            <li id="number">❌ One number</li>
+
+                            <li id="special">❌ One special character</li>
+
+                        </ul>
+
+                    </div>
+
+                    <div class="d-grid">
+
+                        <button
+                            class="btn btn-success btn-lg">
+
+                            Register
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <hr>
+
+                <p class="text-center">
+
+                    Already have an account?
+
+                    <a href="{{ url_for('auth.login') }}">
+
+                        Login
+
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function togglePassword(id){
+
+    let field=document.getElementById(id);
+
+    if(field.type==="password"){
+
+        field.type="text";
+
+    }else{
+
+        field.type="password";
+
+    }
+
+}
+
+function checkPasswordStrength(){
+
+    let password=document.getElementById("password").value;
+
+    let score=0;
+
+    if(password.length>=8){
+        score++;
+        document.getElementById("length").innerHTML="✅ Minimum 8 characters";
+    }else{
+        document.getElementById("length").innerHTML="❌ Minimum 8 characters";
+    }
+
+    if(/[A-Z]/.test(password)){
+        score++;
+        document.getElementById("upper").innerHTML="✅ One uppercase letter";
+    }else{
+        document.getElementById("upper").innerHTML="❌ One uppercase letter";
+    }
+
+    if(/[a-z]/.test(password)){
+        score++;
+        document.getElementById("lower").innerHTML="✅ One lowercase letter";
+    }else{
+        document.getElementById("lower").innerHTML="❌ One lowercase letter";
+    }
+
+    if(/[0-9]/.test(password)){
+        score++;
+        document.getElementById("number").innerHTML="✅ One number";
+    }else{
+        document.getElementById("number").innerHTML="❌ One number";
+    }
+
+    if(/[!@#$%^&*]/.test(password)){
+        score++;
+        document.getElementById("special").innerHTML="✅ One special character";
+    }else{
+        document.getElementById("special").innerHTML="❌ One special character";
+    }
+
+    let bar=document.getElementById("strengthBar");
+    let text=document.getElementById("strengthText");
+
+    if(score<=2){
+
+        bar.style.width="30%";
+        bar.className="progress-bar bg-danger";
+        text.innerHTML="Weak Password";
+
+    }
+
+    else if(score<=4){
+
+        bar.style.width="70%";
+        bar.className="progress-bar bg-warning";
+        text.innerHTML="Medium Password";
+
+    }
+
+    else{
+
+        bar.style.width="100%";
+        bar.className="progress-bar bg-success";
+        text.innerHTML="Strong Password";
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

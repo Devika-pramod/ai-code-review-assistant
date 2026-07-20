@@ -1,0 +1,373 @@
+{% extends "base.html" %}
+
+{% block title %}Review Result{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h1 class="fw-bold">
+        🤖 AI Code Review Report
+    </h1>
+
+    <p class="text-muted">
+        Detailed analysis generated using Pylint, Bandit, Radon and Gemini AI.
+    </p>
+
+</div>
+
+<!-- File Information -->
+
+<div class="card shadow-lg border-0 rounded-4 mb-4">
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <h5>📄 File Name</h5>
+
+                <h3 class="fw-bold">
+                    {{ review.filename }}
+                </h3>
+
+            </div>
+
+            <div class="col-md-6 text-md-end">
+
+                <h5>📅 Review Date</h5>
+
+                <h5>
+                    {{ review.created_at.strftime('%d %b %Y %I:%M %p') }}
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Score -->
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow border-0 text-center h-100">
+
+            <div class="card-body">
+
+                <h1 class="display-3">
+                    ⭐
+                </h1>
+
+                <h4>Pylint Score</h4>
+
+                <h2 class="text-success fw-bold">
+
+                    {{ review.pylint_score }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow border-0 text-center h-100">
+
+            <div class="card-body">
+
+                <h1 class="display-3">
+                    🛡️
+                </h1>
+
+                <h4>Security Scan</h4>
+
+                <h5 class="text-primary">
+
+                    Bandit Analysis
+
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow border-0 text-center h-100">
+
+            <div class="card-body">
+
+                <h1 class="display-3">
+                    📈
+                </h1>
+
+                <h4>Complexity</h4>
+
+                <h5 class="text-warning">
+
+                    Radon Analysis
+
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Reports -->
+
+<div class="accordion shadow-lg mb-4" id="reviewAccordion">
+
+    <!-- Pylint -->
+
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+
+            <button class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseOne">
+
+                ⭐ Pylint Score
+
+            </button>
+
+        </h2>
+
+        <div id="collapseOne"
+            class="accordion-collapse collapse show">
+
+            <div class="accordion-body">
+
+                <h2 class="text-success">
+
+                    {{ review.pylint_score }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bandit -->
+
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+
+            <button class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseTwo">
+
+                🛡️ Bandit Security Report
+
+            </button>
+
+        </h2>
+
+        <div id="collapseTwo"
+            class="accordion-collapse collapse">
+
+            <div class="accordion-body">
+
+                <pre>{{ review.bandit_result }}</pre>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Radon -->
+
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+
+            <button class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseThree">
+
+                📈 Radon Complexity Report
+
+            </button>
+
+        </h2>
+
+        <div id="collapseThree"
+            class="accordion-collapse collapse">
+
+            <div class="accordion-body">
+
+                <pre>{{ review.radon_result }}</pre>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- AI -->
+
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+
+            <button class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseFour">
+
+                🤖 AI Suggestions
+
+            </button>
+
+        </h2>
+
+        <div id="collapseFour"
+            class="accordion-collapse collapse">
+
+            <div class="accordion-body">
+
+                <pre>{{ review.ai_feedback }}</pre>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Buttons -->
+
+<div class="text-center">
+
+    <div class="text-center">
+
+    <a
+        href="{{ url_for('dashboard.dashboard') }}"
+        class="btn btn-primary btn-lg me-2">
+
+        ⬅ Dashboard
+
+    </a>
+
+    <a
+        href="{{ url_for('edit.edit_review', review_id=review.id) }}"
+        class="btn btn-warning btn-lg me-2">
+
+        ✏️ Edit
+
+    </a>
+
+    <button
+        class="btn btn-danger btn-lg"
+        data-bs-toggle="modal"
+        data-bs-target="#deleteModal">
+
+        🗑 Delete
+
+    </button>
+    <!-- Delete Confirmation Modal -->
+
+<div
+    class="modal fade"
+    id="deleteModal"
+    tabindex="-1"
+    aria-hidden="true">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-danger text-white">
+
+                <h5 class="modal-title">
+
+                    ⚠ Delete Review
+
+                </h5>
+
+                <button
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p>
+
+                    Are you sure you want to delete
+
+                    <strong>{{ review.filename }}</strong>?
+
+                </p>
+
+                <p class="text-danger">
+
+                    This action cannot be undone.
+
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Cancel
+
+                </button>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('delete.delete_review', review_id=review.id) }}">
+
+                    <button
+                        class="btn btn-danger">
+
+                        Delete Forever
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

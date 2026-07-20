@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+
+<div class="p-5 mb-5 hero-section rounded-4 shadow">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-8">
+
+            <h1 class="display-5 fw-bold">
+                👋 Welcome, {{ current_user.username }}
+            </h1>
+
+            <p class="lead mt-3">
+                Upload your source code and receive AI-powered insights,
+                security analysis, complexity reports, and coding suggestions
+                in seconds.
+            </p>
+
+        </div>
+
+        <div class="col-lg-4 text-center">
+
+            <div style="font-size:120px;">
+                🤖
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="row mb-5">
+
+    <div class="col-md-4">
+
+        <div class="card stats-card shadow">
+
+            <div class="card-body text-center">
+
+                <h1>📂</h1>
+
+                <h5>Total Reviews</h5>
+
+                <h2 class="fw-bold">
+                    {{ reviews|length }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card stats-card shadow">
+
+            <div class="card-body text-center">
+
+                <h1>🛡️</h1>
+
+                <h5>Security Scanner</h5>
+
+                <p>Bandit Enabled</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card stats-card shadow">
+
+            <div class="card-body text-center">
+
+                <h1>🤖</h1>
+
+                <h5>AI Engine</h5>
+
+                <p>Gemini Integrated</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Upload Card -->
+
+<div class="card shadow-lg border-0 rounded-4 mb-5">
+
+    <div class="card-body p-5">
+
+        <h3 class="mb-4 text-center">
+
+            📤 Upload Source Code
+
+        </h3>
+
+        <form
+            action="{{ url_for('upload.upload') }}"
+            method="POST"
+            enctype="multipart/form-data">
+
+            <input
+                class="form-control form-control-lg mb-4"
+                type="file"
+                name="code_file"
+                required>
+
+            <div class="d-grid">
+
+                <button
+                    class="btn btn-primary btn-lg">
+
+                    🚀 Analyze Code
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Review History -->
+
+<div class="card shadow-lg border-0 rounded-4">
+
+    <div class="card-body">
+
+        <h3 class="mb-4">
+
+            📜 Review History
+
+        </h3>
+
+        {% if reviews %}
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>📄 Filename</th>
+
+                        <th>📅 Date</th>
+
+                        <th class="text-center">
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for review in reviews %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ review.filename }}
+
+                        </td>
+
+                        <td>
+
+                            {{ review.created_at.strftime('%d %b %Y %I:%M %p') }}
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <a
+                                href="{{ url_for('review.view_review', review_id=review.id) }}"
+                                class="btn btn-success">
+
+                                👁 View Report
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="text-center p-5">
+
+            <h2>📂</h2>
+
+            <h4>No Reviews Yet</h4>
+
+            <p>
+                Upload your first source code file to generate
+                an AI review.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
